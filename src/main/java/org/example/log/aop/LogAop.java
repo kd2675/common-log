@@ -17,6 +17,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Arrays;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Component
@@ -50,9 +51,9 @@ public class LogAop {
                 .collect(Collectors.joining("||"));
 
         String returnObjToString =
-                !returnObj.getClass().equals(Object.class)
-                        ? String.valueOf(returnObj)
-                        : ToStringBuilder.reflectionToString(returnObj);
+                Optional.ofNullable(returnObj).map(obj -> !Object.class.equals(obj.getClass())
+                        ? String.valueOf(obj)
+                        : ToStringBuilder.reflectionToString(obj)).orElse("");
 
         String longString = joinPoint.toLongString();
         String shortString = joinPoint.toShortString();

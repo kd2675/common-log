@@ -18,6 +18,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Arrays;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Component
@@ -33,7 +34,7 @@ public class LogOrderAop {
 
     @AfterReturning(pointcut = "logOrderPointcut()", returning = "returnObj")
     @Transactional(propagation = Propagation.REQUIRES_NEW)
-    public void logOrderSuccess(JoinPoint joinPoint, SpringDataJaxb.OrderDto returnObj) {
+    public void logOrderSuccess(JoinPoint joinPoint, Object returnObj) {
         //주문자
         String userString = Arrays.stream(joinPoint.getArgs())
                 .filter(v -> v.getClass().equals(UserEntity.class))
@@ -47,9 +48,10 @@ public class LogOrderAop {
                 .collect(Collectors.joining("||"));
         //결과
         String returnObjToString =
-                !returnObj.getClass().equals(Object.class)
-                        ? String.valueOf(returnObj)
-                        : ToStringBuilder.reflectionToString(returnObj);
+                Optional.ofNullable(returnObj).map(obj -> !Object.class.equals(obj.getClass())
+                        ? String.valueOf(obj)
+                        : ToStringBuilder.reflectionToString(obj)).orElse("");
+        log.error("----------LOG ORDER----------");
 
         LogOrderEntity logOrderEntity = LogOrderEntity.builder()
                 .logGiven(userString)
@@ -75,6 +77,7 @@ public class LogOrderAop {
                 .collect(Collectors.joining("||"));
         //결과
         String returnObjToString = e.getMessage();
+        log.error("----------LOG ORDER----------");
 
         LogOrderEntity logOrderEntity = LogOrderEntity.builder()
                 .logGiven(userString)

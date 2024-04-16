@@ -23,7 +23,7 @@ public class TimerAop { // Timer 동작 AOP
     // **Before, After Method 는 Timer 를 공유할 수 없음**
     // cut() 과 enableTimer() 를 같이 사용
     @Around("timerPointcut()")
-    public Object around(ProceedingJoinPoint joinPoint) throws Throwable {
+    public Object timer(ProceedingJoinPoint joinPoint) throws Throwable {
         // 실행 전
         StopWatch stopWatch = new StopWatch();
         stopWatch.start();

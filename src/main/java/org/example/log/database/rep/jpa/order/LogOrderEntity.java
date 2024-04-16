@@ -1,10 +1,11 @@
 package org.example.log.database.rep.jpa.order;
 
-import com.example.cocoin.common.database.rep.jpa.CommonDateEntity;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.example.database.common.rep.jpa.CommonDateEntity;
 
 @Getter
 @Builder
