@@ -3,13 +3,14 @@ package org.example.log.database.rep.jpa.market;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import org.example.database.auth.database.rep.jpa.user.UserEntity;
 import org.example.database.common.rep.jpa.CommonDateEntity;
 
 @Getter
-@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "log_market_entity")
 public class LogMarketEntity extends CommonDateEntity {
@@ -18,28 +19,12 @@ public class LogMarketEntity extends CommonDateEntity {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    //BTC
-    @Column(name = "coin_slct", nullable = false, length = 10, updatable = false)
-    private String coinSlct;
+    @Column(name = "log_given", nullable = false, columnDefinition = "TEXT", updatable = false)
+    private String logGiven;
 
-    //l, s
-    @Column(name = "margin_slct", nullable = false, length = 1, updatable = false)
-    private String marginSlct;
+    @Column(name = "log_when", nullable = false, columnDefinition = "TEXT", updatable = false)
+    private String logWhen;
 
-    @Max(500)
-    @Min(1)
-    @Column(name = "margin", nullable = false, updatable = false)
-    private Integer margin;
-
-    @Column(name = "price", nullable = false)
-    private Double price;
-
-    @Column(name = "cnt", nullable = false)
-    private Double cnt;
-
-    @Column(name = "clean_price", nullable = false)
-    private Double cleanPrice;
-
-    @Column(name = "user_id", nullable = false)
-    private Long userId;
+    @Column(name = "log_then", nullable = false, columnDefinition = "TEXT", updatable = false)
+    private String logThen;
 }

@@ -1,25 +1,28 @@
 package org.example.log.biz;
 
 import lombok.RequiredArgsConstructor;
-import org.example.log.database.rep.jpa.log.LogEntity;
-import org.example.log.database.rep.jpa.log.LogRepository;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.example.log.database.rep.jpa.market.LogMarketEntity;
+import org.example.log.database.rep.jpa.market.LogMarketRepository;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
-import java.util.stream.Stream;
-
+@Primary
 @Service
 @RequiredArgsConstructor
 public class LogServiceImpl implements LogService {
-    private final LogRepository logRepository;
+    private final LogMarketRepository logMarketRepository;
 
     @Override
-    public void market(Object args, Object returns) {
-        StackTraceElement stackTraceElement = Thread.currentThread().getStackTrace()[2];
-        String methodName = stackTraceElement.getMethodName();
-
-        Stream.of(args).map(v -> v);
-        LogEntity logEntity = LogEntity.builder()
+    public void market(Object given, Object when, Object then) {
+//        StackTraceElement stackTraceElement = Thread.currentThread().getStackTrace()[2];
+//        String methodName = stackTraceElement.getMethodName();
+        LogMarketEntity logMarketEntity = LogMarketEntity.builder()
+                .logWhen(given != null ? ToStringBuilder.reflectionToString(given) : "")
+                .logWhen(when != null ? ToStringBuilder.reflectionToString(when) : "")
+                .logThen(when != null ? ToStringBuilder.reflectionToString(then) : "")
                 .build();
-        logRepository.save(logEntity);
+
+        logMarketRepository.save(logMarketEntity);
     }
 }
