@@ -37,9 +37,9 @@ public class TimerAop { // Timer 동작 AOP
             stopWatch.stop();
             // 총 걸린 시간 (초단위)
 
-            log.warn("----------execution = {}----------", joinPoint.toShortString());
-//            log.error("----------class = {}----------", joinPoint.getSignature().getName());
-            log.warn("----------totalTime = {}s----------", (double) Math.round(stopWatch.getTotalTimeSeconds() * 10000) / 10000);
+            log.warn("----execution = {}----", joinPoint.toShortString());
+//            log.error("----class = {}----", joinPoint.getSignature().getName());
+            log.warn("----totalTime = {}s----", (double) Math.round(stopWatch.getTotalTimeSeconds() * 10000) / 10000);
         }
 //        Object result = joinPoint.proceed();
 //        // 실행 후
