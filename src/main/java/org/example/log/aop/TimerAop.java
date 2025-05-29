@@ -16,37 +16,37 @@ import org.springframework.util.StopWatch;
 public class TimerAop { // Timer 동작 AOP
 
     // annotation 패키지 하위의 Timer method 는 **로깅하기**  ->  실행 시간이 필요함
-    @Pointcut("@annotation(org.example.log.annotation.Timer)")
+    @Pointcut("@within(org.example.log.annotation.Timer) || @annotation(org.example.log.annotation.Timer)")
     private void timerPointcut() {
     }
 
     // **Before, After Method 는 Timer 를 공유할 수 없음**
     // cut() 과 enableTimer() 를 같이 사용
     @Around("timerPointcut()")
-    public Object timer(ProceedingJoinPoint joinPoint) throws Throwable {
+    public Object timer(ProceedingJoinPoint proceedingJoinPoint) throws Throwable {
         // 실행 전
         StopWatch stopWatch = new StopWatch();
         stopWatch.start();
 
-        // joinPoint.proceed() -> 실질적인 method 실행
+        // proceedingJoinPoint.proceed() -> 실질적인 method 실행
         try {
-            return joinPoint.proceed();
+            return proceedingJoinPoint.proceed();
         } catch (Exception e) {
             throw e;
         }finally {
             stopWatch.stop();
             // 총 걸린 시간 (초단위)
 
-            log.warn("----execution = {}----", joinPoint.toShortString());
-//            log.error("----class = {}----", joinPoint.getSignature().getName());
+            log.warn("----execution = {}----", proceedingJoinPoint.toShortString());
+//            log.error("----class = {}----", proceedingJoinPoint.getSignature().getName());
             log.warn("----totalTime = {}s----", (double) Math.round(stopWatch.getTotalTimeSeconds() * 10000) / 10000);
         }
-//        Object result = joinPoint.proceed();
+//        Object result = proceedingJoinPoint.proceed();
 //        // 실행 후
 //        stopWatch.stop();
 //        // 총 걸린 시간 (초단위)
 //
-//        log.error("----------class = {}----------", joinPoint.getSignature().getName());
+//        log.error("----------class = {}----------", proceedingJoinPoint.getSignature().getName());
 //        log.error("----------totalTime = {}s----------", (double) Math.round(stopWatch.getTotalTimeSeconds() * 10000) / 10000);
     }
 
