@@ -1,11 +1,8 @@
 package org.example.log.database.rep.jpa.market;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
 import lombok.*;
-import org.example.database.auth.database.rep.jpa.user.UserEntity;
-import org.example.database.common.rep.jpa.CommonDateEntity;
+import org.example.database.common.jpa.CommonDateEntity;
 
 @Getter
 @Builder
