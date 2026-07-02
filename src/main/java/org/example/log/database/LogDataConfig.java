@@ -9,6 +9,7 @@ import org.springframework.boot.orm.jpa.EntityManagerFactoryBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.core.env.Environment;
 import org.springframework.jdbc.datasource.LazyConnectionDataSourceProxy;
 import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
@@ -61,7 +62,8 @@ public class LogDataConfig {
     public LocalContainerEntityManagerFactoryBean logEntityManagerFactory(
             EntityManagerFactoryBuilder builder,
             @Qualifier("logMasterDatasource") DataSource masterDatasource,
-            @Qualifier("logSlave1Datasource") DataSource slaveDatasource
+            @Qualifier("logSlave1Datasource") DataSource slaveDatasource,
+            Environment environment
     ) {
         RoutingDataSource routingDataSource = new RoutingDataSource();
         Map<Object, Object> datasourceMap = new HashMap<Object, Object>() {
@@ -76,7 +78,7 @@ public class LogDataConfig {
         routingDataSource.afterPropertiesSet();
 
         HashMap<String, Object> properties = new HashMap<>();
-        properties.put("hibernate.hbm2ddl.auto", "validate");
+        properties.put("hibernate.hbm2ddl.auto", environment.getProperty("spring.jpa.hibernate.ddl-auto", "validate"));
 //        properties.put("hibernate.hbm2ddl.auto", "create");
         properties.put("hibernate.default_batch_fetch_size", 1000);
         properties.put("hibernate.show_sql", false);
